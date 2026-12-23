@@ -61,7 +61,7 @@ If required inputs are missing, stop and report missing fields explicitly.
 5. Fail fast on missing required secrets/token files.
 6. Minimum Playwright version is `1.64.0` for CI wiring produced by this SKILL.
 7. Keep Playwright runtime and dependencies aligned:
-   - Drone Playwright image tag (for example `mcr.microsoft.com/playwright:v1.64.0-*`),
+   - Drone Playwright image tag (for example `mcr.microsoft.com/playwright:v1.66.1-*`),
    - `@playwright/test` version,
    - `playwright` version,
    - lockfile-resolved versions.
@@ -115,7 +115,7 @@ If required inputs are missing, stop and report missing fields explicitly.
 6. Deploy artifact handoff requirement:
    - Ensure deploy script writes branch host artifact to `/root/.dockersock/branch_url.txt` when dockersock exists. Branch host must contain `internal` so the tests target the internally deployed service.
 
-7. Exhaustively update Node container images to `quay.io/ukhomeofficedigital/hof-nodejs:24.22.2_3-alpine@sha256:ebf742568d6fa9505e5b8740dbb6bf7f4d38ea3a22fc2a940ee57cfa3a95a41e` if they have not already been updated.
+7. Exhaustively update Node container images to `quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_5-alpine@sha256:cc4d0b2118b0f8db31ebfa3927adac910f467a752a19f3c1d4c454b70fb4f89d` if they have not already been updated.
    - Check every Node image reference in the target repo, at minimum:
      - `Dockerfile`
      - `.drone.yml` or `.drone.yaml`
@@ -124,7 +124,7 @@ If required inputs are missing, stop and report missing fields explicitly.
      - `quay.io/ukhomeofficedigital/hof-nodejs:<tag>` with or without a digest
      - `node:<tag>` with or without a digest
    - Example old image that must be replaced wherever found: `quay.io/ukhomeofficedigital/hof-nodejs:20.20.2-alpine3.23@sha256:bcd17b68a0f1910f1670b07f6a47d1e2c28291bafc219807c494dc62b57ea25e`.
-   - If a reference is already exactly `quay.io/ukhomeofficedigital/hof-nodejs:24.22.2_3-alpine@sha256:ebf742568d6fa9505e5b8740dbb6bf7f4d38ea3a22fc2a940ee57cfa3a95a41e`, leave it unchanged.
+   - If a reference is already exactly `quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_5-alpine@sha256:cc4d0b2118b0f8db31ebfa3927adac910f467a752a19f3c1d4c454b70fb4f89d`, leave it unchanged.
    - After editing, search the checked files for remaining old Node image references and report any intentionally preserved references as warnings.
 
 8. Update node engine in package.json to `>=24.22.1 <25.0.0` if it hasn't already been done.
@@ -168,7 +168,7 @@ After edits, validate and report:
    - lockfile reflects the pinned versions (no unresolved drift).
 9. Node runtime compliance:
    - `Dockerfile` and `.drone.yml`/`.drone.yaml` contain no remaining old `quay.io/ukhomeofficedigital/hof-nodejs:*` or stale `node:*` image references.
-   - Every Node runtime image reference in those files is `quay.io/ukhomeofficedigital/hof-nodejs:24.22.2_3-alpine@sha256:ebf742568d6fa9505e5b8740dbb6bf7f4d38ea3a22fc2a940ee57cfa3a95a41e`, unless explicitly reported in `WARNINGS` with a reason.
+   - Every Node runtime image reference in those files is `quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_5-alpine@sha256:cc4d0b2118b0f8db31ebfa3927adac910f467a752a19f3c1d4c454b70fb4f89d`, unless explicitly reported in `WARNINGS` with a reason.
    - `package.json` `engines.node` is `>=24.22.1 <25.0.0`.
 
 ## Output Format
