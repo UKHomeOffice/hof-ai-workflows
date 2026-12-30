@@ -19,3 +19,7 @@ A [SKILL](./skills/update-playwright-tests/SKILL.md) and [reusable workflow](./.
 ### Create Playwright E2E Framework
 
 The [Create Playwright framework skill](./skills/create-playwright-framework/README.md) implements service-specific Playwright E2E tests using the LMR pattern. It creates E2E and validation features from the templates and service-prefixed page objects. When using it from a different service in this workspace, copy the skill into that service's `.github/skills` folder, open the service repository in the Copilot agent surface, and request: `Use the create-playwright-framework skill to create e2e-tests for <service name>.`
+
+### Create Jira Ticket
+
+The [Create Jira ticket skill](./skills/create-jira-ticket/README.md) guides anyone through turning a request into one Jira ticket and a CSV file for import into Home Office Jira (Data Center). Install it once using the command in its README, then type `/create-jira-ticket` in Copilot chat or Copilot CLI.

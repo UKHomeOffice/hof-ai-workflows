@@ -3,5 +3,8 @@
 *.env
 *secrets*.env
 
+# Skill evaluation transcripts
+skills/*/evals/results/transcripts/
+
 # Local macOS metadata
 .DS_Store
