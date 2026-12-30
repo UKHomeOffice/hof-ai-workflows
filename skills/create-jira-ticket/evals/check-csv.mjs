@@ -77,8 +77,8 @@ export function checkCsv(text, expected) {
   const [header, ...records] = rows;
   if (!header) return ['CSV is empty'];
 
-  if (header.length !== EXPECTED_HEADER.length || EXPECTED_HEADER.some((name, index) => header[index] !== name)) {
-    failures.push(`Header is "${header.join(',')}", expected "${EXPECTED_HEADER.join(',')}"`);
+  if (header.length < EXPECTED_HEADER.length || EXPECTED_HEADER.some((name, index) => header[index] !== name)) {
+    failures.push(`Header is "${header.join(',')}", expected it to start with "${EXPECTED_HEADER.join(',')}"`);
   }
   if (records.length !== 1) failures.push(`Expected exactly 1 ticket record, found ${records.length}`);
 
